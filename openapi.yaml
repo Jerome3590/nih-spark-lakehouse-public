@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: "Biomedical Literature & Variable-Mapping Lakehouse — Public Showcase API Contract"
+  version: "1.0.0"
+  description: >
+    Sanitized input/output contract only. Internal transformations and scoring
+    mechanisms remain encapsulated in the private core repository.
+servers:
+  - url: "https://sandbox.example.invalid"
+    description: "Synthetic-only placeholder server (no production endpoints published)"
+paths:
+  /v1/retrieval/map-variable:
+    post:
+      summary: "Map a synthetic study variable description to ranked standardized candidate records."
+      parameters:
+        - name: X-API-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            example: "demo-synthetic-key"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {"variable_name": "SYN_VAR_BP", "top_k": 3}
+      responses:
+        "200":
+          description: "Sanitized synthetic contract response"
+          headers:
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+              description: "Remaining requests in the current throttling window"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, synthetic, scenario, records]
+                properties:
+                  schema_version:
+                    type: string
+                    example: "1.0.0"
+                  synthetic:
+                    type: boolean
+                    enum: [true]
+                  scenario:
+                    type: string
+                    example: "bounded_variable_mapping"
+                  records:
+                    type: array
+                    items:
+                      type: object
+        "429":
+          description: "Rate limit exceeded"

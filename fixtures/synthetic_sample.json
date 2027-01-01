@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "scenario": "bounded_variable_mapping",
+  "records": [
+    {
+      "record_id": "SYN-LIT-001",
+      "variable_name": "SYN_VAR_BP",
+      "candidate_id": "CONCEPT_001",
+      "rank": 1,
+      "excerpt_verified": true
+    },
+    {
+      "record_id": "SYN-LIT-002",
+      "variable_name": "SYN_VAR_BP",
+      "candidate_id": "CONCEPT_002",
+      "rank": 2,
+      "excerpt_verified": true
+    },
+    {
+      "record_id": "SYN-LIT-003",
+      "variable_name": "SYN_VAR_HR",
+      "candidate_id": "CONCEPT_003",
+      "rank": 1,
+      "excerpt_verified": true
+    }
+  ]
+}
