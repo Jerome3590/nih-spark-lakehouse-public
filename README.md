@@ -21,37 +21,38 @@ This architecture replaces persistent search clusters with a **one-shot, auto-te
 ## 2. High-Level Architecture & 4-Track Deterministic Workflow
 
 ```mermaid
+%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
 flowchart TD
-  subgraph P1["1 · One-Shot Spot NVMe Streaming ETL (~$0.66 · 84.3 min)"]
-    A1["Public PubMed Baseline XML<br/>(1,306 shards · preprints excluded)"] --> A3["Parallel lxml iterparse<br/>(8 workers · constant RAM)"]
-    A2["PMC Open Access JATS XML<br/>(530,818 full-text articles)"] --> A3
-    A3 --> A4["Atomic ZSTD Parquet Writes<br/>(delete .xml.gz · auto-shutdown + idle alarm)"]
+  subgraph P1["1. Spot NVMe Streaming ETL"]
+    A1["PubMed Baseline XML\n1,306 shards · no preprints"] --> A3["Parallel lxml iterparse\n8 workers · constant RAM"]
+    A2["PMC Open Access JATS XML\n530,818 full-text articles"] --> A3
+    A3 --> A4["Atomic ZSTD Parquet\n~$0.66 · 84.3m · auto-stop"]
   end
 
-  subgraph P2["2 · Partitioned Lakehouse & Hybrid Index"]
-    A4 --> B1["21.86 GiB ZSTD Parquet Lake<br/>(39.16M articles · 6.87M passages)"]
-    B1 --> B2["17.39 GiB Rust Tantivy BM25<br/>(authors + journal + text · pub_year fast field)"]
-    B2 --> B3["DuckDB Row Hydration<br/>(WHERE record_id IN (...))"]
+  subgraph P2["2. Lakehouse & Hybrid Index"]
+    A4 --> B1["21.86 GiB ZSTD Parquet\n39.16M art. · 6.87M pass."]
+    B1 --> B2["17.39 GiB Tantivy BM25\nstored=False · fast year"]
+    B2 --> B3["DuckDB Row Hydration\nWHERE record_id IN (...)"]
     B1 --> B3
   end
 
-  subgraph P3["3 · Black-Box Optimization (Private Core)"]
-    B3 --> C1["Ontology-Constrained Context Engine<br/>(proprietary pruning, anti-drift & ranking)"]
+  subgraph P3["3. Private Core Black Box"]
+    B3 --> C1["Ontology Context Engine\nPrivate pruning & ranking"]
   end
 
-  subgraph P4["4 · 4-Track Deterministic Retrieval & Provenance"]
-    C1 --> D1["Track 1 · Study Variable Mapping<br/>(Standardized Ranked Candidates)"]
-    B3 --> D2["Track 2 · Deterministic Cohort SQL<br/>(Direct DuckDB Analytical Recall)"]
-    C1 --> D3["Track 3 · Literature BM25 Discovery<br/>(Hybrid Sparse + Dense Retrieval)"]
-    C1 --> D4["Track 4 · Verbatim Passage Extraction<br/>(char_start / char_end Provenance)"]
+  subgraph P4["4. 4-Track Retrieval"]
+    C1 --> D1["Track 1: Variable Map\nRanked candidates"]
+    B3 --> D2["Track 2: Cohort SQL\nDeterministic DuckDB"]
+    C1 --> D3["Track 3: Literature BM25\nHybrid sparse + dense"]
+    C1 --> D4["Track 4: Passage Extract\nchar_start / char_end"]
   end
 
-  subgraph P5["5 · Tutorials, Synthetic Contract & QA"]
-    D1 --> E1["Deterministic JSON Manifest<br/>(Identical Calls · Human & Agent)"]
+  subgraph P5["5. Contract & Hygiene QA"]
+    D1 --> E1["Deterministic JSON\nHuman & agent parity"]
     D2 --> E1
     D3 --> E1
     D4 --> E1
-    E1 --> E2["In-Repo Tutorial + OpenAPI Contract<br/>+ Hygiene Gate (pytest)"]
+    E1 --> E2["Tutorial + OpenAPI\n+ pytest hygiene gate"]
   end
 
   style P1 fill:#eef4ff,stroke:#3b5b92
