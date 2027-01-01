@@ -16,7 +16,7 @@ SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache
 SKIP_FILES = {"scripts/hygiene_scan.py"}
 TEXT_EXTS = {
     ".md", ".txt", ".py", ".yaml", ".yml", ".json", ".toml", ".cfg",
-    ".ini", ".sh", ".ps1", ".js", ".ts", ".html", ".css", ".svg", "",
+    ".ini", ".sh", ".ps1", ".js", ".ts", ".html", ".css", ".svg", ".d2", "",
 }
 
 # Patterns built from fragments to avoid self-matching during external greps.

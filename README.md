@@ -20,47 +20,9 @@ This architecture replaces persistent search clusters with a **one-shot, auto-te
 
 ## 2. High-Level Architecture & 4-Track Deterministic Workflow
 
-```mermaid
-%%{init: {'flowchart': {'htmlLabels': false, 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 42}}}%%
-flowchart TD
-  subgraph P1["1. Spot NVMe Streaming ETL"]
-    A1["PubMed Baseline XML\n1,306 shards · no preprints"] --> A3["Parallel lxml iterparse\n8 workers · constant RAM"]
-    A2["PMC Open Access JATS XML\n530,818 full-text articles"] --> A3
-    A3 --> A4["Atomic ZSTD Parquet\n~$0.66 · 84.3m · auto-stop"]
-  end
+![NIH SPARK Lakehouse Architecture & Workflow](docs/architecture.svg)
 
-  subgraph P2["2. Lakehouse & Hybrid Index"]
-    A4 --> B1["21.86 GiB ZSTD Parquet\n39.16M art. · 6.87M pass."]
-    B1 --> B2["17.39 GiB Tantivy BM25\nstored=False · fast year"]
-    B2 --> B3["DuckDB Row Hydration\nWHERE record_id IN (...)"]
-    B1 --> B3
-  end
-
-  subgraph P3["3. Private Core Black Box"]
-    B3 --> C1["Ontology Context Engine\nPrivate pruning & ranking"]
-  end
-
-  subgraph P4["4. 4-Track Retrieval"]
-    C1 --> D1["Track 1: Variable Map\nRanked candidates"]
-    B3 --> D2["Track 2: Cohort SQL\nDeterministic DuckDB"]
-    C1 --> D3["Track 3: Literature BM25\nHybrid sparse + dense"]
-    C1 --> D4["Track 4: Passage Extract\nchar_start / char_end"]
-  end
-
-  subgraph P5["5. Contract & Hygiene QA"]
-    D1 --> E1["Deterministic JSON\nHuman & agent parity"]
-    D2 --> E1
-    D3 --> E1
-    D4 --> E1
-    E1 --> E2["Tutorial + OpenAPI\n+ pytest hygiene gate"]
-  end
-
-  style P1 fill:#eef4ff,stroke:#3b5b92
-  style P2 fill:#fff6ea,stroke:#c27803
-  style P3 fill:#f3f4f6,stroke:#6b7280,stroke-dasharray: 5 5
-  style P4 fill:#f5efff,stroke:#6b3fa0
-  style P5 fill:#eefaf4,stroke:#2e7d5b
-```
+*Diagram source:* [`docs/architecture.d2`](docs/architecture.d2) (compiled with D2 `v0.9.0`).
 
 *Encapsulated private component:* **Ontology-Constrained Context Engine** (proprietary bounded context optimization, anti-drift filtering, ranking weights, licensed vocabulary files, and submission container builds).
 
