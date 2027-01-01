@@ -1,28 +1,59 @@
 {
   "schema_version": "1.0.0",
   "synthetic": true,
-  "scenario": "bounded_variable_mapping",
+  "scenario": "four_track_deterministic_retrieval",
   "records": [
     {
-      "record_id": "SYN-LIT-001",
-      "variable_name": "SYN_VAR_BP",
-      "candidate_id": "CONCEPT_001",
+      "record_id": "SYN-SPK-001",
+      "track": "variable_mapping",
+      "query_label": "SYN_VAR_BLOOD_PRESSURE",
       "rank": 1,
-      "excerpt_verified": true
+      "deterministic_call": true,
+      "provenance": {
+        "source_kind": "standardized_concept_fixture",
+        "char_start": 0,
+        "char_end": 42,
+        "excerpt_verified": true
+      }
     },
     {
-      "record_id": "SYN-LIT-002",
-      "variable_name": "SYN_VAR_BP",
-      "candidate_id": "CONCEPT_002",
-      "rank": 2,
-      "excerpt_verified": true
+      "record_id": "SYN-SPK-002",
+      "track": "cohort_sql_retrieval",
+      "query_label": "SYN_STUDY_CRITERIA_ALPHA",
+      "rank": 1,
+      "deterministic_call": true,
+      "provenance": {
+        "source_kind": "duckdb_parquet_query",
+        "char_start": 10,
+        "char_end": 96,
+        "excerpt_verified": true
+      }
     },
     {
-      "record_id": "SYN-LIT-003",
-      "variable_name": "SYN_VAR_HR",
-      "candidate_id": "CONCEPT_003",
+      "record_id": "SYN-SPK-003",
+      "track": "literature_bm25_discovery",
+      "query_label": "SYN_LITERATURE_TOPIC_BETA",
       "rank": 1,
-      "excerpt_verified": true
+      "deterministic_call": true,
+      "provenance": {
+        "source_kind": "tantivy_bm25_plus_duckdb_hydration",
+        "char_start": 0,
+        "char_end": 180,
+        "excerpt_verified": true
+      }
+    },
+    {
+      "record_id": "SYN-SPK-004",
+      "track": "verbatim_passage_extraction",
+      "query_label": "SYN_FULLTEXT_RESULTS_GAMMA",
+      "rank": 1,
+      "deterministic_call": true,
+      "provenance": {
+        "source_kind": "pmc_jats_section_passage",
+        "char_start": 240,
+        "char_end": 512,
+        "excerpt_verified": true
+      }
     }
   ]
 }

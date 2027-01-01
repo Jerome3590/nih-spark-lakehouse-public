@@ -1,17 +1,19 @@
 openapi: 3.1.0
 info:
-  title: "Biomedical Literature & Variable-Mapping Lakehouse — Public API Contract"
+  title: "Biomedical Literature & Variable-Mapping Lakehouse API Contract"
   version: "1.0.0"
   description: >
-    Sanitized input/output contract only. Internal transformations and scoring
-    mechanisms remain encapsulated in the private core repository.
+    Sanitized input/output contract covering 4 deterministic retrieval tracks
+    (variable_mapping, cohort_sql_retrieval, literature_bm25_discovery,
+    verbatim_passage_extraction). Proprietary context optimization, licensed
+    vocabularies, and infrastructure configs remain in the private core repository.
 servers:
   - url: "https://sandbox.example.invalid"
     description: "Synthetic-only placeholder server (no production endpoints published)"
 paths:
-  /v1/retrieval/map-variable:
+  /v1/retrieval/query:
     post:
-      summary: "Map a synthetic study variable description to ranked standardized candidate records."
+      summary: "Execute a deterministic query across any of the 4 synthetic retrieval tracks."
       parameters:
         - name: X-API-Key
           in: header
@@ -25,10 +27,27 @@ paths:
           application/json:
             schema:
               type: object
-            example: {"variable_name": "SYN_VAR_BP", "top_k": 3}
+              required: [track, query_text, top_k]
+              properties:
+                track:
+                  type: string
+                  enum:
+                    - variable_mapping
+                    - cohort_sql_retrieval
+                    - literature_bm25_discovery
+                    - verbatim_passage_extraction
+                query_text:
+                  type: string
+                  example: "SYN_VAR_BP"
+                top_k:
+                  type: integer
+                  minimum: 1
+                  maximum: 25
+                  example: 5
+            example: {"track": "verbatim_passage_extraction", "query_text": "SYN_OUTCOME_SAFETY", "top_k": 3}
       responses:
         "200":
-          description: "Sanitized synthetic contract response"
+          description: "Sanitized synthetic deterministic retrieval response"
           headers:
             X-RateLimit-Remaining:
               schema:
@@ -48,10 +67,37 @@ paths:
                     enum: [true]
                   scenario:
                     type: string
-                    example: "bounded_variable_mapping"
+                    example: "four_track_deterministic_retrieval"
                   records:
                     type: array
                     items:
                       type: object
+                      required: [record_id, track, query_label, rank, deterministic_call, provenance]
+                      properties:
+                        record_id:
+                          type: string
+                          example: "SYN-SPK-001"
+                        track:
+                          type: string
+                        query_label:
+                          type: string
+                        rank:
+                          type: integer
+                        deterministic_call:
+                          type: boolean
+                          enum: [true]
+                        provenance:
+                          type: object
+                          required: [source_kind, char_start, char_end, excerpt_verified]
+                          properties:
+                            source_kind:
+                              type: string
+                            char_start:
+                              type: integer
+                            char_end:
+                              type: integer
+                            excerpt_verified:
+                              type: boolean
+                              enum: [true]
         "429":
           description: "Rate limit exceeded"
