@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic secret, host-path, and IP-term scanner for public showcase repos.
+"""Deterministic secret, host-path, and IP-term scanner for public repository repos.
 
 Exits 0 if zero findings are detected, or 1 with file/line details.
 Skips only .git/, caches, and this scanner file itself.

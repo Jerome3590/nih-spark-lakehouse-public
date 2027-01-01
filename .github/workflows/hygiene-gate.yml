@@ -1,4 +1,4 @@
-name: Public Showcase Hygiene Gate
+name: Public Repository Hygiene Gate
 
 on:
   push:

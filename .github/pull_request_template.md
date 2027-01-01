@@ -1,6 +1,6 @@
-## Public Showcase Boundary Checklist
+## Public Repository Boundary Checklist
 
-Complete every item before merging into this public showcase repository:
+Complete every item before merging into this public repository repository:
 
 - [ ] No production credentials, ARNs, or private bucket names
 - [ ] No raw datasets or unredacted outputs

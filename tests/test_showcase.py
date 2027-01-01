@@ -1,4 +1,4 @@
-"""Automated validation tests for the public showcase repository."""
+"""Automated validation tests for the public repository repository."""
 
 from __future__ import annotations
 

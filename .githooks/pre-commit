@@ -1,4 +1,4 @@
 #!/usr/bin/env sh
 set -e
-echo "Running public showcase hygiene scan..."
+echo "Running public repository hygiene scan..."
 python scripts/hygiene_scan.py
